@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>FlowCore 图标预览</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+      section { padding: 26px 32px; }
+      h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin: 0 0 16px; }
+      .row { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+      .cell { text-align: center; }
+      .cell > span { display: block; margin-top: 8px; font-size: 11px; color: #64748b; }
+      .cell img { display: block; margin: 0 auto; }
+      .dark { background: #0b1220; color: #e2e8f0; }
+      .dark h2 { color: #94a3b8; }
+      .dark .cell > span { color: #94a3b8; }
+      .tile { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; }
+      .dark .tile { background: #111c2e; border-color: #1e293b; }
+      .brand { display: flex; align-items: center; gap: 10px; }
+      .brand b { font-size: 14px; }
+      .brand small { font-size: 11px; color: #64748b; display: block; }
+    </style>
+  </head>
+  <body>
+    <section>
+      <h2>浅色主题 · 多尺寸可辨识度</h2>
+      <div class="row">
+        <div class="cell"><img src="/flowcore-icon.svg" width="16" height="16" alt="" /><span>16px</span></div>
+        <div class="cell"><img src="/flowcore-icon.svg" width="24" height="24" alt="" /><span>24px</span></div>
+        <div class="cell"><img src="/flowcore-icon.svg" width="32" height="32" alt="" /><span>32px</span></div>
+        <div class="cell"><img src="/flowcore-icon.svg" width="48" height="48" alt="" /><span>48px</span></div>
+        <div class="cell"><img src="/flowcore-icon.svg" width="72" height="72" alt="" /><span>72px</span></div>
+        <div class="cell"><img src="/flowcore-icon.svg" width="120" height="120" alt="" /><span>120px</span></div>
+        <div class="cell"><img src="/flowcore-icon.svg" width="192" height="192" alt="" /><span>192px</span></div>
+      </div>
+    </section>
+
+    <section class="dark">
+      <h2>深色主题 · 多尺寸可辨识度</h2>
+      <div class="row">
+        <div class="cell"><img src="/flowcore-icon.svg" width="16" height="16" alt="" /><span>16px</span></div>
+        <div class="cell"><img src="/flowcore-icon.svg" width="24" height="24" alt="" /><span>24px</span></div>
+        <div class="cell"><img src="/flowcore-icon.svg" width="32" height="32" alt="" /><span>32px</span></div>
+        <div class="cell"><img src="/flowcore-icon.svg" width="48" height="48" alt="" /><span>48px</span></div>
+        <div class="cell"><img src="/flowcore-icon.svg" width="120" height="120" alt="" /><span>120px</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>应用内场景（侧边栏品牌位）</h2>
+      <div class="row">
+        <div class="brand tile" style="padding: 12px 18px">
+          <img src="/flowcore-icon.svg" width="32" height="32" alt="" />
+          <div>
+            <b>FlowCore</b>
+            <small>外贸成本核验与资金风控平台</small>
+          </div>
+        </div>
+        <div class="brand tile" style="padding: 12px 18px">
+          <img src="/flowcore-icon.svg" width="36" height="36" alt="" />
+          <div>
+            <b>FlowCore</b>
+            <small>外贸成本核验与资金风控平台</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
