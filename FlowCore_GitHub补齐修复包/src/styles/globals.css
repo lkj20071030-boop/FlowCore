@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   FlowCore 设计 Token —— 冷色调 · 简约科技感
+   所有色值统一走 HSL 变量，业务代码禁止硬编码 hex
+   ============================================================ */
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 210 40% 98%;
+    /* 实心主按钮专用：加深底色，保证 14px 文本 ≥ 4.5:1 对比度 */
+    --primary-solid: 200 98% 30%;
+    --primary-solid-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 189 94% 43%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    /* 语义文字色：用于金额、状态文本，满足浅色底 4.5:1 对比度 */
+    --destructive-text: 0 72% 42%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 210 40% 98%;
+    --success-text: 160 84% 28%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+    --warning-text: 32 95% 36%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* 毛玻璃参数 */
+    --glass-bg: 255 255 255 / 0.62;
+    --glass-border: 255 255 255 / 0.55;
+    --glass-shadow: 15 23 42 / 0.08;
+    --app-gradient: radial-gradient(
+        1200px 600px at 12% -8%,
+        hsl(199 89% 48% / 0.14),
+        transparent 60%
+      ),
+      radial-gradient(900px 520px at 92% 6%, hsl(189 94% 43% / 0.12), transparent 55%);
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 40% 12%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 44% 11%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 199 89% 55%;
+    --primary-foreground: 222 47% 8%;
+    --primary-solid: 199 89% 55%;
+    --primary-solid-foreground: 222 47% 8%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 189 94% 50%;
+    --accent-foreground: 222 47% 8%;
+
+    --destructive: 0 63% 50%;
+    --destructive-foreground: 210 40% 98%;
+    /* 深色底使用更亮的语义文字色，避免红色金额发暗 */
+    --destructive-text: 0 84% 68%;
+
+    --success: 160 70% 42%;
+    --success-foreground: 222 47% 8%;
+    --success-text: 158 64% 58%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 222 47% 8%;
+    --warning-text: 38 92% 64%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 22%;
+    --ring: 199 89% 55%;
+
+    --glass-bg: 15 23 42 / 0.55;
+    --glass-border: 148 163 184 / 0.16;
+    --glass-shadow: 2 6 23 / 0.45;
+    --app-gradient: radial-gradient(
+        1200px 600px at 12% -8%,
+        hsl(199 89% 55% / 0.16),
+        transparent 60%
+      ),
+      radial-gradient(900px 520px at 92% 6%, hsl(189 94% 50% / 0.12), transparent 55%);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: var(--app-gradient);
+    background-attachment: fixed;
+    font-feature-settings: 'tnum' 1;
+  }
+}
+
+/* ============================================================
+   毛玻璃工具类 —— 三级：glass(基底) / glass-card / glass-panel
+   用法：className="glass glass-card"
+   仅用于容器、卡片、顶栏；禁止用于表格单元格与正文文字区
+   ============================================================ */
+@layer components {
+  .glass {
+    background-color: rgb(var(--glass-bg));
+    border: 1px solid rgb(var(--glass-border));
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .glass-card {
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px 0 rgb(var(--glass-shadow));
+  }
+
+  .glass-panel {
+    border-radius: calc(var(--radius) + 0.25rem);
+    box-shadow: 0 8px 32px -8px rgb(var(--glass-shadow));
+  }
+
+  /* 数值等宽对齐，用于金额与统计 */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
