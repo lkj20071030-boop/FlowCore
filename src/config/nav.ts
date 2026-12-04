@@ -4,14 +4,14 @@ import {
   ListChecks,
   Settings,
   UploadCloud,
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
-import { ROUTES } from '@/app/router/routes'
+} from 'lucide-vue-next'
+import type { Component } from 'vue'
+import { ROUTES } from '@/router/routes'
 
 export interface NavItem {
   label: string
   to: string
-  icon: LucideIcon
+  icon: Component
   description: string
 }
 
