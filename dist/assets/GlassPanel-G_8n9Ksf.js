@@ -1,1 +1,0 @@
-import{E as e,Q as t,at as n}from"./index-Ca3OGxXB.js";n();var r=t();function i({level:t=`card`,className:n,...i}){return(0,r.jsx)(`div`,{className:e(`border border-border bg-card`,t===`card`?`rounded-xl shadow-sm`:`rounded-2xl shadow-lg`,n),...i})}export{i as t};

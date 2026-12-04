@@ -1,4 +1,5 @@
-import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
+import { computed, toValue, type MaybeRefOrGetter } from 'vue'
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/vue-query'
 import type {
   BatchReviewPayload,
   BatchReviewResult,
@@ -19,37 +20,42 @@ export const exceptionKeys = {
 
 /** 异常列表（支持任务、状态、类型过滤；enabled 用于等待任务完成后再取结果） */
 export function useExceptions(
-  query: ExceptionQuery = {},
-  options: { enabled?: boolean } = {},
+  query: MaybeRefOrGetter<ExceptionQuery> = {},
+  options: { enabled?: MaybeRefOrGetter<boolean> } = {},
 ) {
+  const resolved = computed<ExceptionQuery>(() => toValue(query) ?? {})
+
   return useQuery({
-    queryKey: exceptionKeys.list(query),
+    queryKey: computed(() => exceptionKeys.list(resolved.value)),
     queryFn: () =>
       request<PageResult<ExceptionItem>>({
         url: endpoints.exception.list,
         method: 'GET',
         params: {
-          page: query.page ?? 1,
-          pageSize: query.pageSize ?? 50,
-          taskId: query.taskId,
-          status: query.status,
-          type: query.type,
-          severity: query.severity,
-          currency: query.currency,
-          q: query.keyword,
-          sort: query.sort,
+          page: resolved.value.page ?? 1,
+          pageSize: resolved.value.pageSize ?? 50,
+          taskId: resolved.value.taskId,
+          status: resolved.value.status,
+          type: resolved.value.type,
+          severity: resolved.value.severity,
+          currency: resolved.value.currency,
+          q: resolved.value.keyword,
+          sort: resolved.value.sort,
         },
       }),
-    enabled: options.enabled ?? true,
+    enabled: computed(() => toValue(options.enabled) ?? true),
   })
 }
 
 /** 异常详情（证据溯源） */
-export function useException(exceptionId: string | undefined) {
+export function useException(exceptionId: MaybeRefOrGetter<string | undefined>) {
   return useQuery({
-    queryKey: exceptionKeys.detail(exceptionId ?? ''),
-    queryFn: () => request<ExceptionItem>({ url: endpoints.exception.detail(exceptionId as string) }),
-    enabled: Boolean(exceptionId),
+    queryKey: computed(() => exceptionKeys.detail(toValue(exceptionId) ?? '')),
+    queryFn: () =>
+      request<ExceptionItem>({
+        url: endpoints.exception.detail(toValue(exceptionId) as string),
+      }),
+    enabled: computed(() => Boolean(toValue(exceptionId))),
   })
 }
 
