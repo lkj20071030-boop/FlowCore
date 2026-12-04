@@ -4,7 +4,7 @@ import animate from 'tailwindcss-animate'
 // FlowCore 设计系统：冷色调 · 简约科技感 · 毛玻璃
 export default {
   darkMode: ['class'],
-  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  content: ['./index.html', './src/**/*.{vue,ts}'],
   theme: {
     container: {
       center: true,
